@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tools Hub</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+padding:20px;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.tool{
+background:#1e293b;
+padding:20px;
+margin-bottom:30px;
+border-radius:12px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:none;
+margin-top:10px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+border-radius:6px;
+background:#22c55e;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+.prompt-card{
+background:#334155;
+padding:15px;
+margin-top:10px;
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚀 AI Tools Hub</h1>
+
+<!-- YOUTUBE TOOL -->
+
+<div class="tool">
+
+<h2>YouTube Idea Generator</h2>
+
+<input id="niche" placeholder="Enter YouTube niche">
+
+<button onclick="youtubeIdeas()">Generate Ideas</button>
+
+<textarea id="youtubeResult" rows="6"></textarea>
+
+</div>
+
+
+<!-- WHATSAPP TOOL -->
+
+<div class="tool">
+
+<h2>WhatsApp Marketing Generator</h2>
+
+<input id="business" placeholder="Business Name">
+
+<input id="product" placeholder="Product">
+
+<input id="offer" placeholder="Offer">
+
+<button onclick="whatsappGen()">Generate Message</button>
+
+<textarea id="whatsappResult" rows="6"></textarea>
+
+</div>
+
+
+<!-- STUDY TOOL -->
+
+<div class="tool">
+
+<h2>Study Helper</h2>
+
+<input id="topic" placeholder="Enter study topic">
+
+<button onclick="studyHelp()">Explain Topic</button>
+
+<textarea id="studyResult" rows="6"></textarea>
+
+</div>
+
+
+<!-- PROMPT LIBRARY -->
+
+<div class="tool">
+
+<h2>Prompt Library</h2>
+
+<input id="search" placeholder="Search prompts">
+
+<div id="prompts"></div>
+
+</div>
+
+
+<script>
+
+let promptList=[
+"Act like a billionaire entrepreneur and give startup ideas.",
+"Explain any topic using the Feynman technique.",
+"Write a viral YouTube script.",
+"Create a marketing message for WhatsApp.",
+"Generate 10 productivity tips for students.",
+"Create Instagram captions for a product.",
+"Give 10 YouTube video ideas for beginners.",
+"Explain a difficult concept simply.",
+"Generate business ideas for teenagers.",
+"Write a motivational speech."
+]
+
+function loadPrompts(list){
+
+let container=document.getElementById("prompts")
+
+container.innerHTML=""
+
+list.forEach(p=>{
+
+let div=document.createElement("div")
+
+div.className="prompt-card"
+
+div.innerHTML=`
+${p}
+<br>
+<button onclick="copyPrompt(this)">Copy</button>
+`
+
+container.appendChild(div)
+
+})
+
+}
+
+loadPrompts(promptList)
+
+function copyPrompt(btn){
+
+let text=btn.parentElement.childNodes[0].textContent
+
+navigator.clipboard.writeText(text)
+
+btn.innerText="Copied!"
+
+setTimeout(()=>btn.innerText="Copy",2000)
+
+}
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase()
+
+let filtered=promptList.filter(p=>p.toLowerCase().includes(value))
+
+loadPrompts(filtered)
+
+})
+
+function youtubeIdeas(){
+
+let niche=document.getElementById("niche").value
+
+let result=
+`Video Ideas for ${niche}
+
+1. Top 10 ${niche} Tips
+2. Beginner Guide to ${niche}
+3. Hidden Secrets of ${niche}
+4. Mistakes in ${niche}
+5. Future of ${niche}`
+
+document.getElementById("youtubeResult").value=result
+
+}
+
+function whatsappGen(){
+
+let business=document.getElementById("business").value
+let product=document.getElementById("product").value
+let offer=document.getElementById("offer").value
+
+let msg=
+`🔥 Special Offer from ${business}!
+
+${product} now available.
+
+Limited offer: ${offer}
+
+Contact us today!`
+
+document.getElementById("whatsappResult").value=msg
+
+}
+
+function studyHelp(){
+
+let topic=document.getElementById("topic").value
+
+let text=
+`${topic}
+
+Simple Explanation:
+This topic can be understood by breaking it into small concepts.
+
+Summary:
+Understand the main idea and practice examples.
+
+Quiz:
+1. What is ${topic}?
+2. Why is it important?
+3. Where is it used?`
+
+document.getElementById("studyResult").value=text
+
+}
+
+</script>
+
+</body>
+</html>
